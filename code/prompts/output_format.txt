@@ -1,0 +1,27 @@
+[Output Format]
+
+Return the final anomaly detection result exactly in the following format:
+
+<answer>
+[(start, end, "pattern", amplitude), ...]
+</answer>
+
+Field definitions:
+- start: inclusive integer start index of the anomaly in the original full time series.
+- end: inclusive integer end index of the anomaly in the original full time series, with end >= start.
+- pattern: a non-empty anomaly-type string, such as "spike", "dip", "sudden_increase", "sudden_decrease", "multi_spike", "multi_dip", or "zero_values".
+- amplitude: a finite non-negative number representing the anomaly magnitude in the original time-series value scale, not a confidence score.
+
+Format example only:
+
+<answer>
+[(120, 123, "spike", 4.2), (662, 665, "dip", 3.7)]
+</answer>
+
+If no anomaly is detected, return:
+
+<answer>
+[]
+</answer>
+
+Sort intervals by start index. Do not include explanations, Markdown, JSON objects, or code fences inside <answer>.

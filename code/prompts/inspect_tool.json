@@ -1,0 +1,27 @@
+{
+  "type": "function",
+  "function": {
+    "name": "inspect",
+    "description": "Render an inclusive interval from the original time series as a local line-chart view. The returned x-axis uses the original integer indices.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "anomaly": {
+          "type": "integer",
+          "description": "Stable candidate identifier"
+        },
+        "start": {
+          "type": "integer",
+          "description": "Inclusive start index in the original series"
+        },
+        "end": {
+          "type": "integer",
+          "description": "Inclusive end index in the original series"
+        }
+      },
+      "required": ["anomaly", "start", "end"],
+      "additionalProperties": false
+    }
+  }
+}
+

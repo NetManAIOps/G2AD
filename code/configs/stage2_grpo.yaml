@@ -1,0 +1,40 @@
+stage: stage2_grpo
+model_name_or_path: ../../runs/stage2_warmup/checkpoint-50
+dataset: ../../data/examples/stage2_grpo_train.jsonl
+output_dir: ../../runs/stage2_grpo
+deepspeed: deepspeed_zero3_bf16.json
+world_size: 8
+max_steps: 300
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+num_generations: 8
+num_iterations: 2
+learning_rate: 2.0e-6
+warmup_ratio: 0.1
+beta: 0.002
+epsilon: 0.20
+epsilon_high: 0.28
+temperature: 1.0
+top_p: 1.0
+top_k: 5
+max_completion_length: 6000
+vllm_max_model_length: 32768
+max_accepted_inspections_per_candidate: 3
+use_vllm: true
+vllm_mode: colocate
+vllm_tensor_parallel_size: 4
+vllm_gpu_memory_utilization: 0.20
+save_steps: 100
+logging_steps: 1
+trust_remote_code: true
+seed: 20260715
+reward_weights:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.10
+  - 0.25
+  - 0.20
+  - 0.10
+  - 0.10
+  - 0.10

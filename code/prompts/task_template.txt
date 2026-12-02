@@ -1,0 +1,11 @@
+[Timeseries Information]
+Sequence Length: {sequence_length}
+Sampling Interval: {sampling_interval_seconds} seconds
+
+[Task Description]
+Please perform anomaly detection analysis on the following time series data:
+
+Time Series Data: <ts><ts/>
+
+Step 1: please identify the characteristics of the input time series (trend, seasonal, frequency, noise).
+Step 2: please identify the anomaly patterns of the time series, providing the positions and specific anomaly types.

@@ -1,0 +1,23 @@
+{
+  "type": "function",
+  "function": {
+    "name": "inspect",
+    "description": "Render an inclusive original-index interval as synchronized channel panels.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "anomaly": {"type": "integer", "description": "Stable candidate identifier"},
+        "start": {"type": "integer", "description": "Inclusive original start index"},
+        "end": {"type": "integer", "description": "Inclusive original end index"},
+        "channels": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 0},
+          "uniqueItems": true,
+          "description": "Optional zero-based channel subset"
+        }
+      },
+      "required": ["anomaly", "start", "end"],
+      "additionalProperties": false
+    }
+  }
+}
